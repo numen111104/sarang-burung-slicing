@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Import Google Font for headings */
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+  /* Import Google Font for body */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  /* Global typography & body setup */
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    /* Using 'Inter' for body text */
+    @apply font-sans bg-base-bg text-secondary antialiased;
+    /* Dark mode base */
+    @apply dark:bg-secondary-dark dark:text-gray-200;
+  }
+
+  /* Headings use the serif font */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-medium text-secondary dark:text-white;
+  }
+
+  /* Override default browser styles for form elements.
+    We use @tailwindcss/forms plugin for a robust reset, 
+    and then apply our custom styles via `tailwind.config.js` `theme.extend`.
+    This is more maintainable than manually overriding every pseudo-element.
+    
+    If not using the plugin, the manual overrides would go here.
+    For this solution, I'll use the plugin as requested for a "production-ready" setup,
+    but I'll add the button/link overrides here as requested.
+  */
+
+  /* Custom overrides for forms (if not using @tailwindcss/forms) */
+  /*
+  input, select, textarea {
+    @apply border border-gray-300 dark:border-gray-700 rounded-md px-3 py-2 bg-white dark:bg-gray-900 text-sm text-secondary dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150;
+  }
+
+  input[type="checkbox"], input[type="radio"] {
+    @apply rounded border-gray-300 text-primary shadow-sm focus:border-primary focus:ring focus:ring-offset-0 focus:ring-primary-light focus:ring-opacity-50;
+  }
+
+  input[type="file"] {
+    @apply text-sm text-gray-600 dark:text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark file:cursor-pointer;
+  }
+  */
+
+  a {
+    @apply text-primary hover:text-primary-dark dark:text-primary-light dark:hover:text-primary transition-colors;
+  }
+}
+
+@layer components {
+  /* Common reusable UI components */
+  .btn {
+    @apply inline-flex items-center justify-center font-medium px-5 py-2.5 rounded-lg transition-all duration-200 shadow-sm disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark focus:ring-2 focus:ring-offset-2 focus:ring-primary-light;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-secondary text-white hover:bg-secondary-dark focus:ring-2 focus:ring-offset-2 focus:ring-secondary-light;
+  }
+
+  .btn-outline {
+    @apply btn border border-secondary text-secondary hover:bg-secondary hover:text-white dark:border-gray-400 dark:text-gray-200 dark:hover:bg-gray-700;
+  }
+  
+  .btn-ghost {
+    @apply btn text-secondary hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent text-white hover:bg-accent-dark;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger-dark;
+  }
+
+  .btn-success {
+    @apply btn bg-success text-white hover:bg-success-dark;
+  }
+
+  .btn-warning {
+    @apply btn bg-warning text-secondary hover:bg-warning-dark;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply rounded-lg px-4 py-3 font-medium border;
+  }
+
+  .alert-info { @apply bg-info/10 text-info-dark border-info-light; }
+  .alert-success { @apply bg-success/10 text-success-dark border-success-light; }
+  .alert-warning { @apply bg-warning/10 text-warning-dark border-warning-light; }
+  .alert-danger { @apply bg-danger/10 text-danger-dark border-danger-light; }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300;
+    @apply dark:bg-gray-900;
+  }
+
+  /* Section Title */
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-center text-secondary dark:text-white;
+  }
+  .section-subtitle {
+    @apply text-base md:text-lg text-center text-gray-600 dark:text-gray-300 mt-2;
+  }
+}
+
+@layer utilities {
+  /* Custom project-specific helpers if needed */
+  .bg-hero {
+    /* A subtle gradient can be nice, but the design is a solid color */
+    @apply bg-base-bg dark:bg-secondary-dark;
+  }
+}

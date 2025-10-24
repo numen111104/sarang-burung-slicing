@@ -1,0 +1,23 @@
+{
+  "name": "walet-nest-slice",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tailwind CSS v3 and Alpine.js v3 project slice",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "keywords": [
+    "tailwind",
+    "alpinejs",
+    "frontend"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.4"
+  },
+  "dependencies": {
+    "@tailwindcss/forms": "^0.5.10"
+  }
+}

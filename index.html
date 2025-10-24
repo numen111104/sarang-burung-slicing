@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id" class=""> <!-- 'dark' class will be added here -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yen Nest Bird Nest - Premium Bird Nest Drink</title>
+    <meta name="description" content="Sarang Burung Walet Premium Untuk Kesehatan Anda.">
+
+    <!-- Link to compiled Tailwind CSS -->
+    <link href="dist/output.css" rel="stylesheet">
+
+    <!-- Alpine.js v3 -->
+    <script src="https://unpkg.com/alpinejs@3.14.0/dist/cdn.min.js"></script>
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts are loaded via @import in input.css -->
+
+    <!-- Favicon (placeholder) -->
+    <link rel="icon" href="https://placehold.co/32x32/869F77/FFFFFF?text=YN&font=serif" type="image/png">
+</head>
+
+<body x-data="{ 
+        mobileMenuOpen: false, 
+        modalOpen: false, 
+        darkMode: localStorage.getItem('darkMode') === 'true',
+        activeAccordion: null,
+        activeTestimonial: 0,
+        testimonials: [
+            { 
+                quote: 'Saya Merasa Lebih Bugar Dan Kulit Saya Terlihat Lebih Cerah Setelah Minum Yen Nest Bird Nest Drink.',
+                name: 'Siti Fatimah',
+                title: 'Ibu Rumah Tangga'
+            },
+            { 
+                quote: 'Awalnya ragu, tapi setelah konsumsi rutin, badan jadi lebih fit dan jarang sakit. Kulit juga lebih lembab.',
+                name: 'Budi Santoso',
+                title: 'Karyawan Swasta'
+            },
+            { 
+                quote: 'Rasanya enak, tidak amis, dan premium. Sangat bagus untuk menjaga stamina di tengah kesibukan.',
+                name: 'Clarissa Tan',
+                title: 'Pengusaha'
+            }
+        ]
+    }" :class="{ 'dark': darkMode }" @keydown.escape.window="modalOpen = false; mobileMenuOpen = false"
+    x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))" class="bg-base-bg text-secondary">
+
+    <!-- 
+      Global Alpine.js Data:
+      - mobileMenuOpen: Controls the mobile nav
+      - modalOpen: Controls the example modal
+      - darkMode: Controls the theme, persists to localStorage
+      - activeAccordion: Controls the FAQ section
+      - activeTestimonial: Controls the testimonial slider/tabs
+    -->
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-accent text-white text-xs sm:text-sm font-medium text-center p-2">
+        NEW ARRIVALS TAKE A LOOK AT WHAT'S NEW THIS WEEK. <a href="#" class="font-bold underline uppercase">SHOP NOW</a>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-base-bg dark:bg-secondary-dark shadow-sm sticky top-0 z-40" x-data="{ dropdownOpen: false }">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- Logo -->
+                <a href="#" class="flex-shrink-0 flex items-center gap-2">
+                    <img class="h-10 w-auto" src="https://placehold.co/100x100/4B4036/FFFFFF?text=YN&font=serif"
+                        alt="Yen Nest Logo">
+                    <span class="font-serif text-2xl font-bold text-secondary dark:text-white">Yen Nest</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex md:items-center md:space-x-6">
+                    <a href="#"
+                        class="font-medium text-secondary dark:text-gray-200 hover:text-primary dark:hover:text-primary-light transition-colors">Home</a>
+
+                    <!-- Products Dropdown -->
+                    <div class="relative" @mouseleave="dropdownOpen = false">
+                        <button @mouseover="dropdownOpen = true"
+                            class="flex items-center font-medium text-secondary dark:text-gray-200 hover:text-primary dark:hover:text-primary-light transition-colors">
+                            <span>Produk</span>
+                            <!-- Heroicon: chevron-down -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                                class="w-5 h-5 ml-1">
+                                <path fill-rule="evenodd"
+                                    d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Panel -->
+                        <div x-show="dropdownOpen" x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 translate-y-2"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 translate-y-2"
+                            class="absolute -ml-4 mt-2 w-64 rounded-lg shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 z-50">
+                            <div class="py-1">
+                                <a href="#"
+                                    class="block px-4 py-3 text-sm text-secondary dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Bird
+                                    Nest Premium Drink+ (100ml)</a>
+                                <a href="#"
+                                    class="block px-4 py-3 text-sm text-secondary dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Bird
+                                    Nest Wellness Drink (75ml)</a>
+                                <a href="#"
+                                    class="block px-4 py-3 text-sm text-secondary dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Bird
+                                    Nest Daily Drink+ (50ml)</a>
+                                <a href="#"
+                                    class="block px-4 py-3 text-sm text-secondary dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Bird
+                                    Nest Travel Drink+ (40ml)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#"
+                        class="font-medium text-secondary dark:text-gray-200 hover:text-primary dark:hover:text-primary-light transition-colors">Testimoni</a>
+                    <a href="#"
+                        class="font-medium text-secondary dark:text-gray-200 hover:text-primary dark:hover:text-primary-light transition-colors">Marketplace</a>
+                    <a href="#"
+                        class="font-medium text-secondary dark:text-gray-200 hover:text-primary dark:hover:text-primary-light transition-colors">FAQ</a>
+                    <a href="#"
+                        class="font-medium text-secondary dark:text-gray-200 hover:text-primary dark:hover:text-primary-light transition-colors">Hubungi
+                        Kami</a>
+                </div>
+
+                <!-- Right-side icons (Desktop) -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button @click="darkMode = !darkMode" class="btn btn-ghost !p-2 rounded-full"
+                        aria-label="Toggle theme">
+                        <!-- Sun Icon -->
+                        <svg x-show="!darkMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="currentColor" class="w-6 h-6 text-warning">
+                            <path
+                                d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.899 6.101a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.899 17.899a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM6.101 17.899a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM4.5 12a.75.75 0 0 1-.75.75H1.5a.75.75 0 0 1 0-1.5H3.75a.75.75 0 0 1 .75.75ZM6.101 6.101a.75.75 0 0 0 1.06-1.06l-1.59-1.591A.75.75 0 0 0 4.45 6.101l1.59 1.591Z" />
+                        </svg>
+                        <!-- Moon Icon -->
+                        <svg x-show="darkMode" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="currentColor" class="w-6 h-6 text-gray-400">
+                            <path fill-rule="evenodd"
+                                d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6.75a9 9 0 0 0 9 9 8.97 8.97 0 0 0 4.213-1.409.75.75 0 0 1 .981.162 12 12 0 0 1-1.409 4.213 12.006 12.006 0 0 1-16.513-1.409A12 12 0 0 1 9.528 1.718Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <!-- Example Modal Trigger -->
+                    <button @click="modalOpen = true" class="btn btn-ghost !p-2 rounded-full" aria-label="Open cart">
+                        <!-- Heroicon: shopping-bag -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <!-- Dark Mode Toggle -->
+                    <button @click="darkMode = !darkMode" class="btn btn-ghost !p-2 rounded-full"
+                        aria-label="Toggle theme">
+                        <svg x-show="!darkMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="currentColor" class="w-6 h-6 text-warning">
+                            <path
+                                d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.899 6.101a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.899 17.899a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM6.101 17.899a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM4.5 12a.75.75 0 0 1-.75.75H1.5a.75.75 0 0 1 0-1.5H3.75a.75.75 0 0 1 .75.75ZM6.101 6.101a.75.75 0 0 0 1.06-1.06l-1.59-1.591A.75.75 0 0 0 4.45 6.101l1.59 1.591Z" />
+                        </svg>
+                        <svg x-show="darkMode" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="currentColor" class="w-6 h-6 text-gray-400">
+                            <path fill-rule="evenodd"
+                                d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6.75a9 9 0 0 0 9 9 8.97 8.97 0 0 0 4.213-1.409.75.75 0 0 1 .981.162 12 12 0 0 1-1.409 4.213 12.006 12.006 0 0 1-16.513-1.409A12 12 0 0 1 9.528 1.718Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <!-- Hamburger Button -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" type="button"
+                        class="ml-2 inline-flex items-center justify-center p-2 rounded-md text-secondary dark:text-gray-300 hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+                        aria-controls="mobile-menu" :aria-expanded="mobileMenuOpen.toString()">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon when menu is closed. -->
+                        <svg x-show="!mobileMenuOpen" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg"
+                            fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <!-- Icon when menu is open. -->
+                        <svg x-show="mobileMenuOpen" x-cloak class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg"
+                            fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-cloak x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            class="md:hidden absolute top-full inset-x-0 bg-base-bg dark:bg-secondary-dark shadow-lg z-50"
+            id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-secondary dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-secondary dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800">Produk</a>
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-secondary dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800">Testimoni</a>
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-secondary dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800">Marketplace</a>
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-secondary dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800">FAQ</a>
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-secondary dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800">Hubungi
+                    Kami</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="bg-hero pt-16 pb-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                    <!-- Hero Text -->
+                    <div class="text-center md:text-left">
+                        <!-- Swalloh image placeholder -->
+                        <img src="https://placehold.co/100x60/869F77/FFFFFF?text=+" alt="Swallow Icon"
+                            class="h-12 w-auto mx-auto md:mx-0 mb-4 opacity-50 dark:opacity-80">
+                        <h1
+                            class="text-4xl sm:text-5xl lg:text-6xl font-bold font-serif text-secondary dark:text-white leading-tight">
+                            Sarang Burung Walet Premium
+                            <span class="text-primary">Untuk Kesehatan Anda</span>
+                        </h1>
+                        <p class="mt-6 text-lg text-gray-600 dark:text-gray-300">
+                            Minuman kesehatan premium dari sarang burung walet asli.
+                            Diproses secara higienis untuk menjaga nutrisi alami.
+                        </p>
+                        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <a href="#" class="btn btn-primary shadow-lg !px-8 !py-3 !text-base">
+                                Beli Sekarang
+                            </a>
+                            <a href="#" class="btn btn-outline !px-8 !py-3 !text-base">
+                                Lihat Daftar Produk
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Image -->
+                    <div class="relative">
+                        <img src="https://placehold.co/600x600/FBF7F0/4B4036?text=Hero+Image"
+                            alt="Yen Nest bird nest drink bottles and bowl"
+                            class="rounded-xl shadow-2xl relative z-10 w-full">
+
+                        <!-- Decorative shapes -->
+                        <div
+                            class="absolute -top-8 -left-8 w-32 h-32 bg-primary/20 dark:bg-primary/50 rounded-full blur-2xl">
+                        </div>
+                        <div
+                            class="absolute -bottom-8 -right-8 w-48 h-48 bg-warning/20 dark:bg-warning/50 rounded-full blur-3xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="py-24 bg-white dark:bg-gray-950">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title">Produk Kami</h2>
+                <p class="section-subtitle">Disesuaikan untuk Kebutuhan Anda</p>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                    <!-- Product Card 1 -->
+                    <div class="card hover:shadow-2xl">
+                        <img src="https://placehold.co/300x300/FBF7F0/4B4036?text=Product+1"
+                            alt="Bird Nest Premium Drink+ (100ml)" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold font-serif text-secondary dark:text-white">Bird Nest Premium
+                                Drink+ (100ml)</h3>
+                            <p class="text-sm text-gray-500 mt-2">Kandungan sarang burung walet 90%</p>
+                            <p class="text-lg font-bold text-primary mt-4">Rp 150.000</p>
+                            <div class="mt-5 flex gap-3">
+                                <a href="#" class="btn btn-primary w-full">Beli</a>
+                                <a href="#" class="btn btn-outline w-full">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="card hover:shadow-2xl">
+                        <img src="https://placehold.co/300x300/FBF7F0/4B4036?text=Product+2"
+                            alt="Bird Nest Wellness Drink (75ml)" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold font-serif text-secondary dark:text-white">Bird Nest Wellness
+                                Drink (75ml)</h3>
+                            <p class="text-sm text-gray-500 mt-2">Keseimbangan nutrisi dan rasa</p>
+                            <p class="text-lg font-bold text-primary mt-4">Rp 120.000</p>
+                            <div class="mt-5 flex gap-3">
+                                <a href="#" class="btn btn-primary w-full">Beli</a>
+                                <a href="#" class="btn btn-outline w-full">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="card hover:shadow-2xl">
+                        <img src="https://placehold.co/300x300/FBF7F0/4B4036?text=Product+3"
+                            alt="Bird Nest Daily Drink+ (50ml)" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold font-serif text-secondary dark:text-white">Bird Nest Daily
+                                Drink+ (50ml)</h3>
+                            <p class="text-sm text-gray-500 mt-2">Kandungan pas untuk konsumsi harian</p>
+                            <p class="text-lg font-bold text-primary mt-4">Rp 80.000</p>
+                            <div class="mt-5 flex gap-3">
+                                <a href="#" class="btn btn-primary w-full">Beli</a>
+                                <a href="#" class="btn btn-outline w-full">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="card hover:shadow-2xl">
+                        <img src="https://placehold.co/300x300/FBF7F0/4B4036?text=Product+4"
+                            alt="Premium Raw Dry Bird Nest" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold font-serif text-secondary dark:text-white">Premium Raw Dry Bird
+                                Nest</h3>
+                            <p class="text-sm text-gray-500 mt-2">Bahan mentah kualitas terbaik</p>
+                            <p class="text-lg font-bold text-primary mt-4">Rp 1.500.000</p>
+                            <div class="mt-5 flex gap-3">
+                                <a href="#" class="btn btn-primary w-full">Beli</a>
+                                <a href="#" class="btn btn-outline w-full">Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="py-24 bg-base-bg dark:bg-secondary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                    <!-- Benefits Image -->
+                    <div>
+                        <img src="https://placehold.co/500x500/FBF7F0/4B4036?text=Benefits+Image"
+                            alt="Benefits of Bird Nest" class="rounded-xl shadow-xl w-full">
+                    </div>
+
+                    <!-- Benefits List -->
+                    <div>
+                        <h2 class="section-title text-left !text-4xl">Manfaat Sarang Burung Walet</h2>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 mt-4">
+                            Kaya akan nutrisi, sarang burung walet telah dipercaya
+                            turun-temurun untuk kesehatan dan kecantikan.
+                        </p>
+                        <ul class="mt-8 space-y-6">
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-warning/20 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                        class="w-6 h-6 text-warning-dark">
+                                        <path fill-rule="evenodd"
+                                            d="M11.644 1.59a.75.75 0 0 1 .712 0l9.75 5.25a.75.75 0 0 1 0 1.32l-9.75 5.25a.75.75 0 0 1-.712 0l-9.75-5.25a.75.75 0 0 1 0-1.32l9.75-5.25ZM12 3.402 3.32 8.25 12 13.098 20.68 8.25 12 3.402Z"
+                                            clip-rule="evenodd" />
+                                        <path fill-rule="evenodd"
+                                            d="M1.5 13.5a.75.75 0 0 1 .75-.75h19.5a.75.75 0 0 1 0 1.5H2.25a.75.75 0 0 1-.75-.75Z"
+                                            clip-rule="evenodd" />
+                                        <path fill-rule="evenodd"
+                                            d="M2.25 17.25a.75.75 0 0 1 .75-.75h18a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1-.75-.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-secondary dark:text-white">Menjaga Kesehatan
+                                        Kulit & Anti-Aging</h4>
+                                    <p class="text-gray-600 dark:text-gray-300">Membantu regenerasi sel kulit dan
+                                        mencerahkan.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-warning/20 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                        class="w-6 h-6 text-warning-dark">
+                                        <path fill-rule="evenodd"
+                                            d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-secondary dark:text-white">Menjaga Kesehatan
+                                        Ibu Hamil</h4>
+                                    <p class="text-gray-600 dark:text-gray-300">Nutrisi penting untuk ibu dan
+                                        perkembangan janin.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-warning/20 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                        class="w-6 h-6 text-warning-dark">
+                                        <path d="M11.625 16.5a1.875 1.875 0 1 0 0-3.75 1.875 1.875 0 0 0 0 3.75Z" />
+                                        <path fill-rule="evenodd"
+                                            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12 18a.75.75 0 0 1-.75-.75V15.75a.75.75 0 0 1 1.5 0v1.5a.75.75 0 0 1-.75.75ZM12 7.5a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V8.25a.75.75 0 0 1 .75-.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-secondary dark:text-white">Membantu Regenerasi
+                                        Sel</h4>
+                                    <p class="text-gray-600 dark:text-gray-300">Mempercepat pemulihan setelah sakit.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-24 bg-white dark:bg-gray-950">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title">Apa Kata Pelanggan Kami</h2>
+
+                <div class="relative mt-12 max-w-3xl mx-auto">
+                    <!-- Testimonial Content -->
+                    <div class="relative overflow-hidden min-h-[200px]">
+                        <template x-for="(testimonial, index) in testimonials" :key="index">
+                            <div x-show="activeTestimonial === index"
+                                x-transition:enter="transition ease-in-out duration-500"
+                                x-transition:enter-start="opacity-0 transform translate-x-full"
+                                x-transition:enter-end="opacity-100 transform translate-x-0"
+                                x-transition:leave="transition ease-in-out duration-500"
+                                x-transition:leave-start="opacity-100 transform translate-x-0"
+                                x-transition:leave-end="opacity-0 transform -translate-x-full"
+                                class="absolute inset-0 text-center">
+                                <img :src="'https://placehold.co/100x100/FBF7F0/4B4036?text=' + testimonial.name.charAt(0)"
+                                    :alt="testimonial.name" class="w-24 h-24 rounded-full mx-auto shadow-lg">
+                                <blockquote class="mt-6">
+                                    <p class="text-xl md:text-2xl font-serif italic text-secondary dark:text-gray-100"
+                                        x-text="`&ldquo;${testimonial.quote}&rdquo;`"></p>
+                                </blockquote>
+                                <footer class="mt-4">
+                                    <p class="text-base font-semibold text-primary" x-text="testimonial.name"></p>
+                                    <p class="text-sm text-gray-500" x-text="testimonial.title"></p>
+                                </footer>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Prev/Next Controls -->
+                    <button
+                        @click="activeTestimonial = (activeTestimonial === 0) ? testimonials.length - 1 : activeTestimonial - 1"
+                        class="absolute -left-4 md:-left-12 top-1/2 -translate-y-1/2 btn btn-outline !p-2 !rounded-full">
+                        <span class="sr-only">Previous testimonial</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                            <path fill-rule="evenodd"
+                                d="M12.79 5.23a.75.75 0 0 1-.02 1.06L8.832 10l3.938 3.71a.75.75 0 1 1-1.04 1.08l-4.5-4.25a.75.75 0 0 1 0-1.08l4.5-4.25a.75.75 0 0 1 1.06.02Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <button
+                        @click="activeTestimonial = (activeTestimonial === testimonials.length - 1) ? 0 : activeTestimonial + 1"
+                        class="absolute -right-4 md:-right-12 top-1/2 -translate-y-1/2 btn btn-outline !p-2 !rounded-full">
+                        <span class="sr-only">Next testimonial</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                            <path fill-rule="evenodd"
+                                d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace CTA -->
+        <section class="py-24 bg-primary dark:bg-primary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold font-serif text-white">
+                    Beli Sekarang Di Marketplace Kami
+                </h2>
+                <p class="mt-4 text-lg text-primary-light max-w-2xl mx-auto">
+                    Dapatkan produk Yen Nest dengan mudah dan aman melalui
+                    partner marketplace resmi kami.
+                </p>
+                <div class="mt-10 flex flex-wrap gap-4 justify-center">
+                    <a href="#" class="btn !bg-white !text-primary hover:!bg-gray-100 !px-6 !py-3">
+                        <!-- Tokopedia Icon (simple) -->
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M22 6c-1.657 0-3 1.343-3 3s1.343 3 3 3c.79 0 1.503-.306 2.031-.806v-1.12C23.38 8.163 21.82 7.15 20.12 7.15c-1.39 0-2.58.74-3.18 1.83-.84-1.33-2.2-2.19-3.77-2.19-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5c1.57 0 2.93-.86 3.77-2.19.6 1.09 1.79 1.83 3.18 1.83 1.7 0 3.26-1.013 3.92-2.476v1.072C23.5 13.69 22.79 14 22 14c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zM2 12c0-2.49 2.01-4.5 4.5-4.5S11 9.51 11 12s-2.01 4.5-4.5 4.5S2 14.49 2 12z">
+                            </path>
+                        </svg>
+                        Tokopedia
+                    </a>
+                    <a href="#" class="btn !bg-white !text-secondary hover:!bg-gray-100 !px-6 !py-3">
+                        <!-- Shopee Icon (simple) -->
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M19.6 8.3c-.3-.2-.6-.3-1-.3h-3.3V4.8c0-.5-.4-.8-.8-.8h-3c-.5 0-.8.4-.8.8v3.2H7.4c-.4 0-.7.1-1 .3-.3.2-.5.5-.6.8l-1.6 8c-.1.5.3 1 .8 1h14c.5 0 .9-.5.8-1l-1.6-8c-.1-.3-.3-.6-.6-.8zM12 14.8c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3z">
+                            </path>
+                        </svg>
+                        Shopee
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section (Accordion) -->
+        <section class="py-24 bg-base-bg dark:bg-secondary-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+                    <!-- FAQ Text -->
+                    <div class="sticky top-28">
+                        <h2 class="section-title text-left !text-4xl">
+                            Pertanyaan Umum (FAQ)
+                        </h2>
+                        <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+                            Masih bingung? Temukan jawaban atas pertanyaan
+                            yang sering diajukan di sini.
+                        </p>
+                        <p class="mt-4 text-gray-600 dark:text-gray-300">
+                            Jika Anda tidak menemukan jawaban Anda, jangan ragu untuk
+                            menghubungi kami melalui WhatsApp.
+                        </p>
+                        <a href="#" class="btn btn-primary mt-8">
+                            <!-- Heroicon: chat-bubble-left-right -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                                class="w-5 h-5 mr-2">
+                                <path fill-rule="evenodd"
+                                    d="M1.5 10.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H2.25a.75.75 0 0 1-.75-.75Z"
+                                    clip-rule="evenodd" />
+                                <path fill-rule="evenodd"
+                                    d="M3.75 8.25a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H4.5a.75.75 0 0 1-.75-.75Z"
+                                    clip-rule="evenodd" />
+                                <path fill-rule="evenodd"
+                                    d="M3 15a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 15Z"
+                                    clip-rule="evenodd" />
+                                <path fill-rule="evenodd"
+                                    d="M10.5 4.5A.75.75 0 0 1 11.25 3h6A.75.75 0 0 1 18 3.75v10.5a.75.75 0 0 1-.75.75h-3a.75.75 0 0 1 0-1.5h2.25V4.5H11.25a.75.75 0 0 1-.75-.75Z"
+                                    clip-rule="evenodd" />
+                                <path fill-rule="evenodd"
+                                    d="M3 3.75A.75.75 0 0 1 3.75 3h6a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 3.75ZM3 6a.75.75 0 0 1 .75-.75h6a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6Zm0 4.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Zm-1.5 3a.75.75 0 0 1 .75-.75h6a.75.75 0 0 1 0 1.5H2.25a.75.75 0 0 1-.75-.75Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Hubungi Kami
+                        </a>
+                    </div>
+
+                    <!-- Accordion -->
+                    <div class="space-y-4">
+
+                        <!-- Accordion Item 1 -->
+                        <div
+                            class="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                            <h2>
+                                <button type="button"
+                                    class="flex items-center justify-between w-full p-5 font-medium text-left text-secondary dark:text-gray-100"
+                                    @click="activeAccordion = (activeAccordion === 1) ? null : 1"
+                                    :aria-expanded="(activeAccordion === 1).toString()">
+                                    <span>Apakah Produk Bird Nest Aman Untuk Dikonsumsi Setiap Hari?</span>
+                                    <!-- Heroicon: plus / minus -->
+                                    <svg x-show="activeAccordion !== 1" class="w-5 h-5 flex-shrink-0"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M10 3.75a.75.75 0 0 1 .75.75v5.5h5.5a.75.75 0 0 1 0 1.5h-5.5v5.5a.75.75 0 0 1-1.5 0v-5.5h-5.5a.75.75 0 0 1 0-1.5h5.5v-5.5A.75.75 0 0 1 10 3.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                    <svg x-show="activeAccordion === 1" x-cloak class="w-5 h-5 flex-shrink-0"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M3.75 10a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H4.5a.75.75 0 0 1-.75-.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </h2>
+                            <div x-show="activeAccordion === 1" x-collapse x-cloak>
+                                <div class="p-5 border-t border-gray-200 dark:border-gray-700">
+                                    <p class="text-gray-600 dark:text-gray-300">
+                                        Ya, produk kami aman untuk dikonsumsi setiap hari. Dibuat dari bahan alami tanpa
+                                        pengawet dan diproses secara higienis. Konsumsi harian dianjurkan untuk hasil
+                                        yang maksimal.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 2 -->
+                        <div
+                            class="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                            <h2>
+                                <button type="button"
+                                    class="flex items-center justify-between w-full p-5 font-medium text-left text-secondary dark:text-gray-100"
+                                    @click="activeAccordion = (activeAccordion === 2) ? null : 2"
+                                    :aria-expanded="(activeAccordion === 2).toString()">
+                                    <span>Kapan Waktu Terbaik Untuk Minum Bird Nest?</span>
+                                    <svg x-show="activeAccordion !== 2" class="w-5 h-5 flex-shrink-0"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M10 3.75a.75.75 0 0 1 .75.75v5.5h5.5a.75.75 0 0 1 0 1.5h-5.5v5.5a.75.75 0 0 1-1.5 0v-5.5h-5.5a.75.75 0 0 1 0-1.5h5.5v-5.5A.75.75 0 0 1 10 3.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                    <svg x-show="activeAccordion === 2" x-cloak class="w-5 h-5 flex-shrink-0"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M3.75 10a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H4.5a.75.75 0 0 1-.75-.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </h2>
+                            <div x-show="activeAccordion === 2" x-collapse x-cloak>
+                                <div class="p-5 border-t border-gray-200 dark:border-gray-700">
+                                    <p class="text-gray-600 dark:text-gray-300">
+                                        Waktu terbaik adalah saat perut kosong, seperti di pagi hari setelah bangun
+                                        tidur atau di malam hari sebelum tidur, agar penyerapan nutrisi lebih optimal.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 3 -->
+                        <div
+                            class="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                            <h2>
+                                <button type="button"
+                                    class="flex items-center justify-between w-full p-5 font-medium text-left text-secondary dark:text-gray-100"
+                                    @click="activeAccordion = (activeAccordion === 3) ? null : 3"
+                                    :aria-expanded="(activeAccordion === 3).toString()">
+                                    <span>Apakah Harus Disimpan Di Kulkas?</span>
+                                    <svg x-show="activeAccordion !== 3" class="w-5 h-5 flex-shrink-0"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M10 3.75a.75.75 0 0 1 .75.75v5.5h5.5a.75.75 0 0 1 0 1.5h-5.5v5.5a.75.75 0 0 1-1.5 0v-5.5h-5.5a.75.75 0 0 1 0-1.5h5.5v-5.5A.75.75 0 0 1 10 3.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                    <svg x-show="activeAccordion === 3" x-cloak class="w-5 h-5 flex-shrink-0"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M3.75 10a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H4.5a.75.75 0 0 1-.75-.75Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </h2>
+                            <div x-show="activeAccordion === 3" x-collapse x-cloak>
+                                <div class="p-5 border-t border-gray-200 dark:border-gray-700">
+                                    <p class="text-gray-600 dark:text-gray-300">
+                                        Ya, karena produk kami tidak menggunakan pengawet, harap simpan di dalam kulkas
+                                        (suhu dingin) dan habiskan dalam waktu 24 jam setelah dibuka.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary dark:bg-gray-950 text-gray-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-12">
+
+                <!-- Footer Column 1: Brand & Social -->
+                <div class="lg:col-span-2">
+                    <a href="#" class="flex items-center gap-2">
+                        <img class="h-10 w-auto" src="https://placehold.co/100x100/FBF7F0/4B4036?text=YN&font=serif"
+                            alt="Yen Nest Logo">
+                        <span class="font-serif text-2xl font-bold text-white">Yen Nest</span>
+                    </a>
+                    <p class="mt-4 text-sm text-gray-400 max-w-sm">
+                        Minuman Sarang Burung Walet Premium. Alami, Bergizi, dan Menyegarkan.
+                    </p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.669 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.227 1.669-4.771 4.919-4.919 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.305.196-6.471 2.368-6.667 6.667-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.196 4.305 2.368 6.471 6.667 6.667 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c4.305-.196 6.471-2.368 6.667-6.667.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.196-4.305-2.368-6.471-6.667-6.667-1.28-.058-1.688-.072-4.947-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.44-.645 1.44-1.44s-.645-1.44-1.44-1.44z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Email">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M3 4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H3Zm12 1.25L10 9.69 5 5.25h10Z M4 7.18 9.5 11 16 7.18V16H4V7.18Z">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Footer Column 2: Navigasi -->
+                <div>
+                    <h5 class="text-sm font-semibold text-white uppercase tracking-wider">Navigasi</h5>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Produk</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Testimoni</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 3: Daftar Produk -->
+                <div>
+                    <h5 class="text-sm font-semibold text-white uppercase tracking-wider">Daftar Produk</h5>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Premium Drink+ (100ml)</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Wellness Drink (75ml)</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Daily Drink+ (50ml)</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Raw Dry Bird Nest</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 4: Marketplace -->
+                <div>
+                    <h5 class="text-sm font-semibold text-white uppercase tracking-wider">Marketplace</h5>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tokopedia</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shopee</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">TikTok Shop</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="mt-12 pt-8 border-t border-gray-700 text-center">
+                <p class="text-sm text-gray-400">
+                    &copy; 2025 Yen Nest Indonesia. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- 
+      Example Modal Component
+      Triggered by the shopping bag icon in the header
+    -->
+    <div x-show="modalOpen" x-cloak x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200"
+        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <!-- Backdrop -->
+        <div @click="modalOpen = false" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+        <!-- Modal Panel -->
+        <div x-show="modalOpen" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100" x-transition:leave="ease-in duration-200"
+            x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+            class="relative w-full max-w-lg overflow-hidden rounded-xl bg-white dark:bg-gray-900 shadow-2xl">
+            <div class="flex items-start justify-between p-5 border-b dark:border-gray-700">
+                <h3 id="modal-title" class="text-lg font-semibold text-secondary dark:text-white">
+                    Keranjang Belanja (Contoh)
+                </h3>
+                <button @click="modalOpen = false" class="btn btn-ghost !p-1 !rounded-full">
+                    <span class="sr-only">Close modal</span>
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <p class="text-gray-600 dark:text-gray-300">
+                    Ini adalah contoh modal dialog. Fitur keranjang belanja sedang dalam pengembangan.
+                </p>
+                <div class="alert alert-info">
+                    <p>Anda dapat mengisi modal ini dengan daftar produk di keranjang, form, atau konfirmasi tindakan.
+                    </p>
+                </div>
+
+                <!-- Example Form Elements from prompt -->
+                <div class="space-y-4 pt-4">
+                    <div>
+                        <label for="example_email"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-200">Email (Contoh
+                            Input)</label>
+                        <input type="email" id="example_email" placeholder="you@example.com"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm">
+                    </div>
+                    <div>
+                        <label for="example_select"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-200">Pilihan (Contoh
+                            Select)</label>
+                        <select id="example_select"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-600 dark:text-white sm:text-sm">
+                            <option>Opsi 1</option>
+                            <option>Opsi 2</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="example_file"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-200">Upload File
+                            (Contoh)</label>
+                        <input type="file" id="example_file"
+                            class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark file:cursor-pointer dark:text-gray-300">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-row-reverse gap-3 p-5 bg-gray-50 dark:bg-gray-800 border-t dark:border-gray-700">
+                <button @click="modalOpen = false" type="button" class="btn btn-primary">
+                    Tutup
+                </button>
+                <button @click="modalOpen = false" type="button" class="btn btn-outline">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
